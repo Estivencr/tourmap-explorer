@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TourMap Explorer — Descubre los mejores destinos de América Latina. Planifica tu viaje con nuestro generador de itinerarios interactivo." />
+  <meta name="theme-color" content="#004E89" />
+
+  <!-- Open Graph / Social sharing -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content="TourMap Explorer — Descubre América Latina" />
+  <meta property="og:description" content="Descubre 12 destinos extraordinarios de América Latina. Crea tu itinerario personalizado y calcula tu presupuesto de viaje en tiempo real." />
+  <meta property="og:image"       content="https://picsum.photos/seed/tourmap/1200/630" />
+  <meta property="og:locale"      content="es_LA" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="TourMap Explorer — Descubre América Latina" />
+  <meta name="twitter:description" content="Descubre 12 destinos extraordinarios de América Latina. Crea tu itinerario personalizado y calcula tu presupuesto de viaje." />
+  <meta name="twitter:image"       content="https://picsum.photos/seed/tourmap/1200/630" />
+
+  <title>TourMap Explorer — Descubre América Latina</title>
+
+  <!-- Favicon (emoji inline) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗺️</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Skip to main content (keyboard accessibility) -->
+  <a href="#main-content" class="visually-hidden focusable-skip">Saltar al contenido principal</a>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════════════════════ -->
+  <header id="site-header" role="banner">
+    <div class="container header-inner">
+
+      <!-- Logo -->
+      <a href="#" class="logo" aria-label="TourMap Explorer — Inicio">
+        <div class="logo-icon" aria-hidden="true">🗺️</div>
+        <div class="logo-text">
+          TourMap Explorer
+          <span>Descubre el mundo</span>
+        </div>
+      </a>
+
+      <!-- Mobile nav toggle -->
+      <button
+        id="nav-toggle"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >☰</button>
+
+      <!-- Navigation -->
+      <nav class="main-nav" role="navigation" aria-label="Navegación principal">
+        <ul id="nav-menu" role="list">
+          <li><a href="#destinations">Destinos</a></li>
+          <li><a href="#itinerary-section">Itinerario</a></li>
+          <li><a href="#about">Sobre Nosotros</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <button
+          id="itinerary-toggle"
+          aria-label="Abrir panel de itinerario"
+          aria-expanded="false"
+          aria-controls="itinerary-panel"
+        >
+          ✈ Mi Itinerario
+          <span id="itinerary-counter" hidden aria-label="destinos en itinerario">0</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ═══════════════════════════════════════════════════════════
+         HERO SECTION
+    ═══════════════════════════════════════════════════════════ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-blob hero-blob-1" aria-hidden="true"></div>
+      <div class="hero-blob hero-blob-2" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-content">
+          <p class="hero-eyebrow">
+            <span aria-hidden="true">🌎</span>
+            Explora América Latina
+          </p>
+
+          <h1 id="hero-title" class="hero-title">
+            Tu próxima aventura<br/>
+            <span class="highlight">empieza aquí</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Descubre 12 destinos extraordinarios, crea tu itinerario personalizado
+            y calcula tu presupuesto de viaje en tiempo real.
+          </p>
+
+          <!-- Hero Search -->
+          <div class="hero-search-wrap" role="search">
+            <input
+              id="hero-search"
+              type="search"
+              placeholder="Busca un destino, país o categoría…"
+              aria-label="Buscar destinos"
+              autocomplete="off"
+            />
+            <button class="hero-search-btn" aria-label="Buscar" onclick="document.getElementById('destinations').scrollIntoView({behavior:'smooth'})">
+              Buscar
+            </button>
+          </div>
+
+          <div class="hero-cta">
+            <button
+              id="cta-explore"
+              class="btn-hero-primary"
+              aria-label="Explorar destinos"
+            >
+              Explorar Destinos
+            </button>
+            <a href="#about" class="btn-hero-outline">
+              Saber más
+            </a>
+          </div>
+
+          <!-- Stats -->
+          <div class="hero-stats" aria-label="Estadísticas de TourMap Explorer">
+            <div class="hero-stat">
+              <strong>12+</strong>
+              <span>Destinos</span>
+            </div>
+            <div class="hero-stat">
+              <strong>6</strong>
+              <span>Países</span>
+            </div>
+            <div class="hero-stat">
+              <strong>5</strong>
+              <span>Categorías</span>
+            </div>
+            <div class="hero-stat">
+              <strong>100%</strong>
+              <span>Gratuito</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         DESTINATIONS + ITINERARY SIDEBAR
+    ═══════════════════════════════════════════════════════════ -->
+    <div id="itinerary-section" class="content-with-sidebar">
+
+      <!-- Destinations Section -->
+      <section id="destinations" aria-labelledby="destinations-title">
+        <div class="container">
+
+          <!-- Section Header -->
+          <header class="section-header">
+            <span class="section-tag">Destinos</span>
+            <h2 id="destinations-title" class="section-title">
+              Descubre lugares increíbles
+            </h2>
+            <p class="section-subtitle">
+              Desde playas caribeñas hasta glaciares patagónicos, cada destino es una experiencia única.
+            </p>
+          </header>
+
+          <!-- Filters -->
+          <div role="group" aria-label="Filtrar por categoría">
+            <div class="filters-wrap">
+              <button
+                class="filter-btn active"
+                data-category="all"
+                aria-pressed="true"
+              >🌍 Todos</button>
+              <button
+                class="filter-btn"
+                data-category="Aventura"
+                aria-pressed="false"
+                style="--cat-color:#FF6B35"
+              >🏔 Aventura</button>
+              <button
+                class="filter-btn"
+                data-category="Cultura"
+                aria-pressed="false"
+              >🏛 Cultura</button>
+              <button
+                class="filter-btn"
+                data-category="Playa"
+                aria-pressed="false"
+              >🏖 Playa</button>
+              <button
+                class="filter-btn"
+                data-category="Gastronomía"
+                aria-pressed="false"
+              >🍽 Gastronomía</button>
+              <button
+                class="filter-btn"
+                data-category="Naturaleza"
+                aria-pressed="false"
+              >🌿 Naturaleza</button>
+            </div>
+          </div>
+
+          <!-- Search Bar -->
+          <div class="search-bar-wrap" role="search">
+            <span class="search-icon-left" aria-hidden="true">🔍</span>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Buscar destinos, países, descripciones…"
+              aria-label="Buscar en destinos"
+              autocomplete="off"
+            />
+            <button
+              id="search-clear"
+              aria-label="Limpiar búsqueda"
+              hidden
+            >✕</button>
+          </div>
+
+          <!-- Destinations Grid -->
+          <div
+            id="destinations-grid"
+            role="list"
+            aria-label="Lista de destinos turísticos"
+            aria-live="polite"
+            aria-busy="false"
+          >
+            <!-- Cards rendered by JS -->
+          </div>
+
+          <!-- No Results -->
+          <div id="no-results" hidden aria-live="polite">
+            <p class="no-results-icon" aria-hidden="true">🔍</p>
+            <p>No encontramos destinos que coincidan con tu búsqueda.</p>
+            <p class="no-results-hint">Intenta con otra palabra clave o categoría.</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Itinerary Sidebar Panel -->
+      <aside
+        id="itinerary-panel"
+        aria-label="Panel de itinerario"
+        role="complementary"
+      >
+        <header class="itinerary-header">
+          <h2>✈ Mi Itinerario</h2>
+          <button id="itinerary-close" aria-label="Cerrar panel de itinerario">✕</button>
+        </header>
+
+        <div id="itinerary-list" aria-live="polite" aria-label="Destinos en tu itinerario">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div id="itinerary-summary" hidden>
+          <div class="summary-grid">
+            <div class="summary-item">
+              <span class="summary-label">Destinos</span>
+              <span class="summary-value" id="dest-count">0</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Días</span>
+              <span class="summary-value" id="total-days">0</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Total est.</span>
+              <span class="summary-value" id="total-cost">$0</span>
+            </div>
+          </div>
+          <button id="itinerary-clear" aria-label="Limpiar todo el itinerario">
+            🗑 Limpiar itinerario
+          </button>
+        </div>
+      </aside>
+
+    </div><!-- /content-with-sidebar -->
+
+    <!-- ═══════════════════════════════════════════════════════════
+         ABOUT SECTION
+    ═══════════════════════════════════════════════════════════ -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about-grid">
+
+          <!-- Text side -->
+          <div>
+            <span class="about-eyebrow">Sobre Nosotros</span>
+            <h2 id="about-title" class="about-title">
+              Planifica tu aventura con confianza
+            </h2>
+            <p class="about-body">
+              TourMap Explorer nació de la pasión por viajar y la frustración con las herramientas de planificación complicadas. Somos un proyecto open-source que reúne los destinos más fascinantes de América Latina en una plataforma simple, visual y funcional.
+            </p>
+            <div class="about-features">
+              <div class="about-feature">
+                <div class="feature-icon" aria-hidden="true">🗺</div>
+                <div class="feature-text">
+                  <strong>Destinos curados</strong>
+                  <span>Cada destino es investigado para darte la información más útil y confiable.</span>
+                </div>
+              </div>
+              <div class="about-feature">
+                <div class="feature-icon" aria-hidden="true">💰</div>
+                <div class="feature-text">
+                  <strong>Presupuesto real</strong>
+                  <span>Estimaciones basadas en costos reales para viajeros independientes.</span>
+                </div>
+              </div>
+              <div class="about-feature">
+                <div class="feature-icon" aria-hidden="true">📱</div>
+                <div class="feature-text">
+                  <strong>100% gratuito y offline-friendly</strong>
+                  <span>Sin cuentas, sin pagos. Tu itinerario se guarda en tu dispositivo.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats cards side -->
+          <div class="about-cards" aria-label="Estadísticas">
+            <div class="about-card">
+              <span class="about-card-num">12</span>
+              <span class="about-card-label">Destinos disponibles</span>
+            </div>
+            <div class="about-card">
+              <span class="about-card-num">6</span>
+              <span class="about-card-label">Países de Latinoamérica</span>
+            </div>
+            <div class="about-card">
+              <span class="about-card-num">5</span>
+              <span class="about-card-label">Categorías de viaje</span>
+            </div>
+            <div class="about-card">
+              <span class="about-card-num">∞</span>
+              <span class="about-card-label">Posibles itinerarios</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile overlay backdrop for itinerary panel (outside grid to avoid stacking context issues) -->
+  <div id="itinerary-backdrop" aria-hidden="true" hidden></div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════════════ -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+          <a href="#" class="logo" aria-label="TourMap Explorer">
+            <div class="logo-icon" aria-hidden="true">🗺️</div>
+            <div class="logo-text">
+              TourMap Explorer
+              <span>Descubre el mundo</span>
+            </div>
+          </a>
+          <p class="footer-tagline">
+            Tu guía de viaje interactiva para explorar los mejores destinos de América Latina. Planifica, descubre y viaja.
+          </p>
+          <div class="social-links" aria-label="Redes sociales">
+            <a href="#" class="social-link" aria-label="Instagram">📷</a>
+            <a href="#" class="social-link" aria-label="Twitter / X">🐦</a>
+            <a href="#" class="social-link" aria-label="Facebook">👥</a>
+            <a href="#" class="social-link" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+
+        <!-- Destinos -->
+        <nav aria-label="Destinos populares">
+          <div class="footer-col">
+            <h4>Destinos</h4>
+            <ul>
+              <li><a href="#destinations" onclick="Destinations.setCategory('Playa')">Playas</a></li>
+              <li><a href="#destinations" onclick="Destinations.setCategory('Aventura')">Aventura</a></li>
+              <li><a href="#destinations" onclick="Destinations.setCategory('Cultura')">Cultura</a></li>
+              <li><a href="#destinations" onclick="Destinations.setCategory('Gastronomía')">Gastronomía</a></li>
+              <li><a href="#destinations" onclick="Destinations.setCategory('Naturaleza')">Naturaleza</a></li>
+            </ul>
+          </div>
+        </nav>
+
+        <!-- Explorar -->
+        <nav aria-label="Explorar países">
+          <div class="footer-col">
+            <h4>Países</h4>
+            <ul>
+              <li><a href="#destinations" onclick="Destinations.setSearch('México')">México</a></li>
+              <li><a href="#destinations" onclick="Destinations.setSearch('Colombia')">Colombia</a></li>
+              <li><a href="#destinations" onclick="Destinations.setSearch('Perú')">Perú</a></li>
+              <li><a href="#destinations" onclick="Destinations.setSearch('Argentina')">Argentina</a></li>
+              <li><a href="#destinations" onclick="Destinations.setSearch('Brasil')">Brasil</a></li>
+              <li><a href="#destinations" onclick="Destinations.setSearch('Chile')">Chile</a></li>
+            </ul>
+          </div>
+        </nav>
+
+        <!-- Contacto -->
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <address style="font-style:normal;">
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true">📧</span>
+              <a href="mailto:hola@tourmapexplorer.com">hola@tourmapexplorer.com</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true">🌐</span>
+              <span>tourmapexplorer.com</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true">📍</span>
+              <span>América Latina</span>
+            </div>
+          </address>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p>© 2026 TourMap Explorer. Todos los derechos reservados.</p>
+        <p>
+          Hecho con ❤ para los viajeros de Latinoamérica.
+          Licencia <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT</a>.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       DESTINATION DETAIL MODAL
+  ═══════════════════════════════════════════════════════════ -->
+  <div
+    id="destination-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-destination-title"
+    aria-hidden="true"
+    hidden
+  >
+    <div id="modal-overlay" aria-hidden="true"></div>
+    <div class="modal-box">
+      <button
+        id="modal-close"
+        aria-label="Cerrar modal"
+      >✕</button>
+      <div id="modal-body">
+        <!-- Rendered by Destinations.openModal() -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SCRIPTS (order matters: destinations → itinerary → app)
+  ═══════════════════════════════════════════════════════════ -->
+  <script src="js/destinations.js"></script>
+  <script src="js/itinerary.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

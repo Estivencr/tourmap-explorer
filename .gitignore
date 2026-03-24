@@ -1,0 +1,19 @@
+# Documentación
+README.md
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Dependencias (por si se agrega npm en el futuro)
+node_modules/
