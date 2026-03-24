@@ -165,6 +165,29 @@
     "duration": 7
   },
   {
+    "id": 13,
+    "name": "Jardín",
+    "country": "Colombia",
+    "city": "Jardín, Antioquia",
+    "category": ["Naturaleza", "Cultura", "Aventura", "Gastronomía"],
+    "featured": true,
+    "description": "Jardín es uno de los pueblos más hermosos de Colombia y Patrimonio Nacional, enclavado en las montañas del Suroeste Antioqueño a 1.750 metros sobre el nivel del mar. Su parque principal, flanqueado por la imponente Basílica Menor de la Inmaculada Concepción de estilo neogótico y rodeado de casas de bahareque con balcones floridos de colores vibrantes, es considerado uno de los más bellos del país. El pueblo conserva intacta su arquitectura colonial antioqueña: fachadas pintadas en amarillo, rojo y azul, zaguanes adornados con flores y una calma que parece suspendida en el tiempo. Desde el teleférico de guadua —único en su tipo en Colombia— se accede al cerro El Jardín con vistas panorámicas de todo el cañón. El Río San Juan y sus pozos naturales de aguas cristalinas son el corazón de la aventura local. Los amantes de las aves encuentran aquí uno de los mejores corredores de avistamiento de Colombia, con más de 400 especies registradas incluyendo el loro orejiamarillo y el perico paramuno. Las fincas cafeteras del entorno ofrecen tours desde la siembra hasta la taza, con el mejor café suave de Antioquia. La gastronomía local —trucha criada en aguas limpias de montaña, bandeja paisa con chicharrón, buñuelos de maíz y agua de panela con queso— es auténtica y generosa. Un destino que te conquista para siempre.",
+    "shortDescription": "El pueblo más encantador de Antioquia: bahareque colorido, teleférico, trucha y café de altura en el Suroeste.",
+    "image": "https://picsum.photos/seed/jardin-antioquia/400/300",
+    "bestTime": "Diciembre - Febrero / Junio - Julio",
+    "budgetPerDay": 38,
+    "highlights": [
+      "Teleférico de guadua al cerro con vistas panorámicas del cañón",
+      "Parque principal y Basílica Menor de la Inmaculada Concepción",
+      "Avistamiento de aves: 400+ especies en el corredor del Suroeste",
+      "Tour de café en finca cafetera con proceso completo de la mata a la taza",
+      "Pozos naturales del Río San Juan y Cascada El Salto",
+      "Gastronomía local: trucha, bandeja paisa y buñuelos artesanales"
+    ],
+    "rating": 4.9,
+    "duration": 3
+  },
+  {
     "id": 12,
     "name": "Manuel Antonio",
     "country": "Costa Rica",

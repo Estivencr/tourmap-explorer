@@ -24,7 +24,9 @@ const Destinations = (() => {
   async function load() {
     const response = await fetch('data/destinations.json');
     if (!response.ok) throw new Error('No se pudo cargar destinations.json');
-    allDestinations = await response.json();
+    const data = await response.json();
+    // Featured destinations always appear first
+    allDestinations = [...data].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
     filteredDestinations = [...allDestinations];
     return allDestinations;
   }
@@ -101,8 +103,12 @@ const Destinations = (() => {
     const btnLabel    = inItinerary ? 'En itinerario ✓' : 'Agregar al Itinerario';
     const btnClass    = inItinerary ? 'btn-itinerary added' : 'btn-itinerary';
 
+    const featuredRibbon = dest.featured
+      ? `<div class="card-featured-ribbon" aria-label="Destino destacado">⭐ Destacado</div>`
+      : '';
+
     return `
-      <article class="card" data-id="${dest.id}" role="article" aria-label="Destino: ${dest.name}, ${dest.country}">
+      <article class="card${dest.featured ? ' card--featured' : ''}" data-id="${dest.id}" role="article" aria-label="Destino: ${dest.name}, ${dest.country}">
         <div class="card-img-wrap">
           <img
             src="${dest.image}"
@@ -111,6 +117,7 @@ const Destinations = (() => {
             loading="lazy"
           />
           <div class="card-country-badge">${dest.country}</div>
+          ${featuredRibbon}
         </div>
         <div class="card-body">
           <div class="card-categories">${badges}</div>
